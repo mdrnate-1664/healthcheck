@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation and Knowledge Health Check</title>
+<meta name="description" content="Answer 13 short questions about how your team works. Get a one-page map of where work slips, graded 0 to 4. Free, about 5 minutes.">
+<meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151A19" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Automation and Knowledge Health Check">
+<meta property="og:description" content="13 short questions. A one-page map of where work slips at your company, graded 0 to 4.">
+<!-- og:image: add a 1200x630 image here when a real one exists. None was made for this draft. -->
+<link rel="icon" href="data:,">
+<!--
+  Design read: lead magnet self-check for owners of small agencies and service teams,
+  in a plain paper-report style, dial ENERGY 1 / RHYTHM 2 / MOTION 1.
+  No brand guide exists for this offer yet. Palette and type match the sibling case study page
+  in ../case-study so the offer reads as one family. Treat as a draft until a brand guide exists.
+  Identity motif: the four-square grade bar (0 to 4 filled), used in the scale note, every area card and the gap list.
+  Accent: deep green, kept for the primary button, focus ring and gap numbers.
+  Type: system serif for headings (report feel), system sans for body. No web fonts, so the page makes no network calls.
+-->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("hc-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Automation and Knowledge Health Check","description":"A free self-check for small service teams. Answer 13 questions and get a one-page map of where work slips, graded 0 to 4."}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --color-bg: oklch(0.985 0.004 91.4);        /* #FBFAF7 */
+  --color-surface: oklch(1 0 0);              /* #FFFFFF */
+  --color-surface-2: oklch(0.952 0.010 93.6); /* #F1EFE8 */
+  --color-fg: oklch(0.248 0.011 176.2);       /* #1C2321 */
+  --color-muted: oklch(0.457 0.015 171.8);    /* #4F5A56 */
+  --color-line: oklch(0.876 0.014 93.0);      /* #D9D6CC, dividers only */
+  --color-control: oklch(0.611 0.013 170.0);  /* #7C8682, input borders, 3:1+ */
+  --color-accent: oklch(0.438 0.074 167.8);   /* #1F5F4A */
+  --color-on-accent: oklch(1 0 0);            /* #FFFFFF */
+  --color-error: oklch(0.493 0.157 31.8);     /* #A8321F */
+  --color-focus: var(--color-accent);
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --step-1: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+  --step-2: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --step-3: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+  --step-4: clamp(2rem, 1.4rem + 2.8vw, 3rem);
+  --step--1: 0.875rem;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 4px; --radius-md: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-bg: oklch(0.212 0.008 182.1);       /* #151A19 */
+    --color-surface: oklch(0.253 0.011 176.3);  /* #1D2422 */
+    --color-surface-2: oklch(0.289 0.012 178.7);/* #252D2B */
+    --color-fg: oklch(0.940 0.005 145.5);       /* #E9ECE9 */
+    --color-muted: oklch(0.760 0.014 167.0);    /* #A9B4AF */
+    --color-line: oklch(0.328 0.013 180.6);     /* #2E3735 */
+    --color-control: oklch(0.555 0.015 172.0);  /* #6B7672 */
+    --color-accent: oklch(0.766 0.081 166.8);   /* #7FC4A8 */
+    --color-on-accent: oklch(0.212 0.008 182.1);
+    --color-error: oklch(0.744 0.128 28.7);     /* #F28B7D */
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: oklch(0.212 0.008 182.1);
+  --color-surface: oklch(0.253 0.011 176.3);
+  --color-surface-2: oklch(0.289 0.012 178.7);
+  --color-fg: oklch(0.940 0.005 145.5);
+  --color-muted: oklch(0.760 0.014 167.0);
+  --color-line: oklch(0.328 0.013 180.6);
+  --color-control: oklch(0.555 0.015 172.0);
+  --color-accent: oklch(0.766 0.081 166.8);
+  --color-on-accent: oklch(0.212 0.008 182.1);
+  --color-error: oklch(0.744 0.128 28.7);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; margin: 0; }
+h1 { font-size: var(--step-4); line-height: 1.08; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+p { margin: 0 0 var(--space-3); }
+a { color: var(--color-fg); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a, button, summary, select, label[for], input[type="radio"], input[type="checkbox"], .choice { cursor: pointer; }
+button[disabled] { cursor: not-allowed; }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; border-radius: 2px; }
+[id] { scroll-margin-top: var(--space-5); }
+
+.skip {
+  position: absolute; left: var(--space-4); top: -100px;
+  background: var(--color-fg); color: var(--color-bg);
+  padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); z-index: 10;
+}
+.skip:focus-visible { top: var(--space-4); }
+
+.wrap { max-width: 1120px; margin-inline: auto; padding-inline: clamp(16px, 5vw, 48px); }
+.prose { max-width: 62ch; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--color-line); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-5); padding-block: var(--space-3); }
+.wordmark { font-family: var(--font-serif); font-weight: 600; font-size: var(--step-1); text-decoration: none; padding-block: var(--space-2); }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--space-2); font-size: var(--step--1); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: var(--space-3) var(--space-5);
+  font: 600 var(--step-0)/1.2 var(--font-sans);
+  border-radius: var(--radius-sm); border: 2px solid transparent; text-decoration: none;
+  transition: background-color 150ms ease-out, transform 150ms ease-out;
+}
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn-primary:hover { background: color-mix(in oklch, var(--color-accent), var(--color-fg) 22%); text-decoration: underline; }
+.btn-primary:active { transform: translateY(1px); background: color-mix(in oklch, var(--color-accent), var(--color-fg) 35%); }
+.btn-secondary { background: transparent; color: var(--color-fg); border-color: var(--color-control); }
+.btn-secondary:hover { background: var(--color-surface-2); border-color: var(--color-fg); }
+.btn-secondary:active { transform: translateY(1px); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.55; transform: none; }
+.btn-small { min-height: 44px; padding: var(--space-2) var(--space-4); font-size: var(--step--1); }
+.link-btn {
+  background: none; border: 0; padding: 0 var(--space-2); min-height: 44px; font: inherit; font-size: var(--step--1);
+  color: var(--color-fg); text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn:hover { text-decoration-thickness: 2px; }
+.link-btn:active { color: var(--color-muted); }
+
+/* Hero */
+.hero { padding-block: clamp(32px, 6vw, 80px) clamp(24px, 4vw, 48px); }
+.hero h1 { max-width: 22ch; margin-bottom: var(--space-4); }
+.hero .lead { font-size: var(--step-1); max-width: 52ch; margin-bottom: var(--space-4); }
+.hero .fine { color: var(--color-muted); font-size: var(--step--1); margin-top: var(--space-4); max-width: 60ch; }
+
+/* Grade bar motif */
+.bar { display: inline-flex; gap: 3px; vertical-align: middle; }
+.bar i { width: 14px; height: 14px; border: 2px solid var(--color-control); border-radius: 2px; display: block; }
+.bar i.on { background: var(--color-fg); border-color: var(--color-fg); }
+
+/* Form */
+.form-section { padding-block: var(--space-7); border-top: 1px solid var(--color-line); }
+.form-section > .wrap > h2 { margin-bottom: var(--space-2); }
+.part { max-width: 44rem; margin-top: var(--space-7); }
+.part > h3 { margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-line); }
+fieldset { border: 0; padding: 0; margin: 0 0 var(--space-6); min-width: 0; }
+legend, .q-label { font-weight: 650; font-size: var(--step-1); line-height: 1.35; padding: 0; margin-bottom: var(--space-2); display: block; }
+.q-num { font-family: var(--font-serif); color: var(--color-muted); font-weight: 600; margin-right: var(--space-1); }
+.hint { color: var(--color-muted); font-size: var(--step--1); margin: 0 0 var(--space-3); }
+.optional { color: var(--color-muted); font-weight: 400; font-size: var(--step--1); }
+
+.choices { display: grid; gap: var(--space-2); }
+.choices.grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.choice {
+  display: flex; align-items: flex-start; gap: var(--space-3);
+  min-height: 48px; padding: var(--space-3) var(--space-4);
+  background: var(--color-surface); border: 1px solid var(--color-control); border-radius: var(--radius-sm);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.choice:hover { border-color: var(--color-fg); background: var(--color-surface-2); }
+.choice:has(input:checked) { border-color: var(--color-fg); box-shadow: inset 0 0 0 1px var(--color-fg); background: var(--color-surface-2); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.choice input { margin: 3px 0 0; width: 20px; height: 20px; flex: none; accent-color: var(--color-accent); }
+@supports selector(:has(*)) { .choice input:focus-visible { outline: none; } }
+.choice:has(input:disabled) { opacity: 0.55; cursor: not-allowed; }
+
+.field { margin-bottom: var(--space-5); max-width: 32rem; }
+.field label { display: block; font-weight: 650; margin-bottom: var(--space-2); }
+input[type="text"], input[type="email"], select, textarea {
+  width: 100%; font: inherit; font-size: max(16px, 1rem); color: var(--color-fg);
+  background: var(--color-surface); border: 1px solid var(--color-control); border-radius: var(--radius-sm);
+  padding: var(--space-3); min-height: 48px;
+}
+input[type="text"]:hover, input[type="email"]:hover, select:hover, textarea:hover { border-color: var(--color-fg); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-fg); }
+textarea { min-height: 112px; resize: vertical; }
+.textq { max-width: 44rem; margin-bottom: var(--space-6); }
+.textq label { display: block; }
+
+[aria-invalid="true"] { border-color: var(--color-error) !important; border-width: 2px !important; }
+.choices[aria-invalid="true"] .choice { border-color: var(--color-error); }
+.err { color: var(--color-error); font-weight: 600; font-size: var(--step--1); margin: var(--space-2) 0 0; display: flex; gap: var(--space-2); align-items: baseline; }
+.err::before { content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border: 2px solid currentColor; border-radius: 50%; font-size: 12px; line-height: 1; }
+.err[hidden] { display: none; }
+
+.summary {
+  max-width: 44rem; margin-top: var(--space-6); padding: var(--space-4) var(--space-5);
+  border: 2px solid var(--color-error); border-radius: var(--radius-sm); background: var(--color-surface);
+}
+.summary h3 { font-size: var(--step-1); margin-bottom: var(--space-2); font-family: var(--font-sans); }
+.summary ul { margin: 0; padding-left: var(--space-5); }
+.summary li { padding-block: var(--space-2); line-height: 1.4; }
+
+.submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); max-width: 44rem; }
+.privacy { color: var(--color-muted); font-size: var(--step--1); margin: 0; max-width: 40ch; }
+.save-status { color: var(--color-muted); font-size: var(--step--1); min-height: 1.5em; margin-top: var(--space-3); }
+
+/* Map */
+.map-section { padding-block: var(--space-7) var(--space-8); border-top: 1px solid var(--color-line); }
+.map-empty {
+  max-width: 44rem; margin-top: var(--space-4); padding: var(--space-5);
+  border: 2px dashed var(--color-control); border-radius: var(--radius-md); background: var(--color-surface);
+}
+.map-empty p:last-child { margin-bottom: 0; }
+.map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); margin-bottom: var(--space-5); }
+.map-meta { color: var(--color-muted); font-size: var(--step--1); margin: var(--space-2) 0 0; }
+.total { font-family: var(--font-serif); font-size: var(--step-2); margin: 0; }
+.total b { font-size: var(--step-3); }
+
+.areas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.area {
+  background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-2); align-content: start;
+}
+.area h3 { font-size: var(--step-1); }
+.grade { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.grade .num { font-family: var(--font-serif); font-size: var(--step-3); font-weight: 600; line-height: 1; }
+.grade .num small { font-size: var(--step-0); color: var(--color-muted); font-weight: 400; }
+.grade-label { font-weight: 650; font-size: var(--step--1); }
+.area p { margin: 0; color: var(--color-muted); font-size: var(--step--1); line-height: 1.5; }
+
+.gaps { margin-top: var(--space-7); max-width: 52rem; }
+.gaps h3 { margin-bottom: var(--space-4); }
+.gaps ol { list-style: none; margin: 0; padding: 0; counter-reset: gap; display: grid; gap: var(--space-5); }
+.gaps li { counter-increment: gap; display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); }
+.gaps li::before {
+  content: counter(gap); grid-row: span 2;
+  font-family: var(--font-serif); font-weight: 600; font-size: var(--step-3); line-height: 1; color: var(--color-accent);
+  min-width: 1.2em;
+}
+.gaps .gap-title { font-weight: 650; margin: 0; }
+.gaps .gap-fix { margin: 0; }
+.gaps .gap-fix span { color: var(--color-muted); }
+.no-gaps { max-width: 52rem; }
+
+.words { margin-top: var(--space-7); max-width: 52rem; padding: var(--space-5); background: var(--color-surface-2); border-radius: var(--radius-md); }
+.words h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
+.words dl { margin: 0; display: grid; gap: var(--space-3); }
+.words dt { font-weight: 650; font-size: var(--step--1); }
+.words dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.next { margin-top: var(--space-7); max-width: 52rem; padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+.next h3 { margin-bottom: var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+details.scoring { max-width: 52rem; margin-top: var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); }
+details.scoring summary { padding: var(--space-3) var(--space-5); min-height: 48px; display: flex; align-items: center; font-weight: 650; }
+details.scoring summary:hover { background: var(--color-surface-2); }
+details.scoring .body { padding: 0 var(--space-5) var(--space-5); }
+.scale { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
+.scale li { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.scale b { font-family: var(--font-serif); min-width: 1ch; }
+.scoring ul.rules { padding-left: var(--space-5); margin: 0; }
+.scoring ul.rules li { margin-bottom: var(--space-2); }
+
+.site-footer { border-top: 1px solid var(--color-line); padding-block: var(--space-6); color: var(--color-muted); font-size: var(--step--1); }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.site-footer p { margin: 0; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Print: the map only, on one page */
+@media print {
+  @page { margin: 12mm; }
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --color-bg: #fff; --color-surface: #fff; --color-surface-2: #f3f3f1; --color-fg: #111; --color-muted: #3d4441;
+    --color-line: #bbb; --color-control: #777; --color-accent: #1F5F4A;
+  }
+  body { font-size: 10pt; line-height: 1.35; background: #fff; }
+  .skip, .site-header, .hero, .form-section, .site-footer, .no-print, details.scoring summary { display: none !important; }
+  .map-section { padding: 0; border: 0; }
+  .wrap { max-width: none; padding: 0; }
+  h2 { font-size: 18pt; }
+  .map-head { margin-bottom: 8pt; }
+  .total b { font-size: 16pt; }
+  .total { font-size: 12pt; }
+  .areas { grid-template-columns: repeat(3, 1fr); gap: 6pt; }
+  .area { padding: 6pt 8pt; gap: 3pt; break-inside: avoid; }
+  .area h3 { font-size: 11pt; }
+  .grade .num { font-size: 16pt; }
+  .area p { font-size: 9pt; }
+  .bar i { width: 10px; height: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gaps, .words, .next { margin-top: 10pt; }
+  .gaps h3, .next h3 { font-size: 13pt; margin-bottom: 4pt; }
+  .gaps ol { gap: 5pt; }
+  .gaps li { break-inside: avoid; }
+  .gaps li::before { font-size: 16pt; }
+  .words { padding: 8pt; }
+  .words h3 { font-size: 11pt; }
+  .words dd { font-size: 9pt; }
+  .next { padding-top: 8pt; }
+  .actions { display: none !important; }
+  .print-link { margin-top: 4pt; font-weight: 600; }
+  .area p { font-size: 8.5pt; }
+  .map-section h2 { font-size: 17pt; }
+  .print-link { display: block !important; }
+  details.scoring { display: none !important; }
+  .grade-label { font-size: 9pt; }
+  .map-meta, .gaps li, .gaps .gap-fix, .next p { font-size: 9.5pt; }
+  .words dl { gap: 2pt; }
+  .words dt { font-size: 9pt; }
+  .words h3 { margin-bottom: 3pt; }
+  .print-key { display: block !important; font-size: 8.5pt; color: var(--color-muted); margin-top: 8pt; }
+}
+.print-link, .print-key { display: none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#top" id="top">Nate Lind</a>
+    <nav class="site-nav" aria-label="On this page">
+      <ul>
+        <li><a href="#questions">Questions</a></li>
+        <li><a href="#map">Your map</a></li>
+        <li><a href="#scoring">How scoring works</a></li>
+        <li><button type="button" class="link-btn" id="theme-toggle" aria-pressed="false">Dark mode</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero wrap" aria-labelledby="page-title">
+    <h1 id="page-title">Automation and Knowledge Health Check</h1>
+    <p class="lead">See where work slips at your company. Answer 13 short questions and get a one-page map of six areas, each graded 0 to 4.</p>
+    <p class="prose">Made for owners of agencies and service teams with 5 to 60 people.</p>
+    <a class="btn btn-primary" href="#questions">Start the questions</a>
+    <p class="fine">Takes about 5 minutes. Your answers stay in this browser. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="form-section" id="questions" aria-labelledby="questions-title">
+    <div class="wrap">
+      <h2 id="questions-title">The questions</h2>
+      <p class="prose hint">Pick the answer closest to how things work today, not how you want them to work. Questions marked optional can be skipped.</p>
+
+      <div class="summary" id="error-summary" role="alert" tabindex="-1" hidden>
+        <h3>A few answers are missing</h3>
+        <ul id="error-list"></ul>
+      </div>
+
+      <form id="hc-form" novalidate>
+
+        <div class="part">
+          <h3>About your team</h3>
+
+          <fieldset id="fs-team">
+            <legend><span class="q-num">1.</span>How many people work at your company? <span class="optional">(optional)</span></legend>
+            <div class="choices grid">
+              <label class="choice"><input type="radio" name="team" value="1-4"> 1 to 4</label>
+              <label class="choice"><input type="radio" name="team" value="5-15"> 5 to 15</label>
+              <label class="choice"><input type="radio" name="team" value="16-30"> 16 to 30</label>
+              <label class="choice"><input type="radio" name="team" value="31-60"> 31 to 60</label>
+              <label class="choice"><input type="radio" name="team" value="60+"> More than 60</label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="biz" class="q-label"><span class="q-num">2.</span>What kind of business is it? <span class="optional">(optional)</span></label>
+            <select id="biz" name="biz">
+              <option value="">Choose one</option>
+              <option>Marketing or ad agency</option>
+              <option>Creative or design studio</option>
+              <option>Web or software agency</option>
+              <option>Consulting</option>
+              <option>Accounting or bookkeeping</option>
+              <option>Recruiting or staffing</option>
+              <option>Other service business</option>
+            </select>
+          </div>
+
+          <fieldset id="fs-tools">
+            <legend><span class="q-num">3.</span>Which tools does your team use? <span class="optional">(optional)</span></legend>
+            <p class="hint">Tick all that apply.</p>
+            <div class="choices grid">
+              <label class="choice"><input type="checkbox" name="tools" value="email"> Email</label>
+              <label class="choice"><input type="checkbox" name="tools" value="chat"> Slack or Teams</label>
+              <label class="choice"><input type="checkbox" name="tools" value="messaging"> WhatsApp or Telegram</label>
+              <label class="choice"><input type="checkbox" name="tools" value="crm"> A CRM, like HubSpot or Pipedrive</label>
+              <label class="choice"><input type="checkbox" name="tools" value="tracker"> A project tracker, like Asana, ClickUp or Trello</label>
+              <label class="choice"><input type="checkbox" name="tools" value="automation"> Zapier, Make or n8n</label>
+              <label class="choice"><input type="checkbox" name="tools" value="recorder"> A meeting recorder, like Otter or Fathom</label>
+              <label class="choice"><input type="checkbox" name="tools" value="docs"> Shared docs, like Google Drive or Notion</label>
+              <label class="choice"><input type="checkbox" name="tools" value="accounting"> Accounting, like QuickBooks or Xero</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="part">
+          <h3>How work moves</h3>
+
+          <fieldset id="fs-channels">
+            <legend><span class="q-num">4.</span>Where do client requests come in? <span class="optional">(optional)</span></legend>
+            <p class="hint">Tick all that apply.</p>
+            <div class="choices grid">
+              <label class="choice"><input type="checkbox" name="channels" value="email"> Email</label>
+              <label class="choice"><input type="checkbox" name="channels" value="chat"> Slack or Teams</label>
+              <label class="choice"><input type="checkbox" name="channels" value="messaging"> WhatsApp, Telegram or text</label>
+              <label class="choice"><input type="checkbox" name="channels" value="phone"> Phone calls</label>
+              <label class="choice"><input type="checkbox" name="channels" value="meetings"> In meetings</label>
+              <label class="choice"><input type="checkbox" name="channels" value="form"> A form or client portal</label>
+              <label class="choice"><input type="checkbox" name="channels" value="tracker"> Straight into our project tracker</label>
+            </div>
+          </fieldset>
+
+          <fieldset id="fs-flow" aria-describedby="err-flow" data-required="true" data-label="Question 5: what happens to a client request">
+            <legend><span class="q-num">5.</span>What happens to a client request after it comes in?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="flow" value="0"> Someone remembers it. Some get lost.</label>
+              <label class="choice"><input type="radio" name="flow" value="1"> One person reads them all and passes them on by hand.</label>
+              <label class="choice"><input type="radio" name="flow" value="2"> They go into a tracker, but some slip past.</label>
+              <label class="choice"><input type="radio" name="flow" value="3"> Most turn into tasks on their own. No one checks for misses.</label>
+              <label class="choice"><input type="radio" name="flow" value="4"> Every one turns into a task, and we get a daily list of misses.</label>
+            </div>
+            <p class="err" id="err-flow" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+
+          <fieldset id="fs-promises" aria-describedby="err-promises" data-required="true" data-label="Question 6: promises made on calls">
+            <legend><span class="q-num">6.</span>How do you keep track of promises made on calls?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="promises" value="0"> We don't. We go from memory.</label>
+              <label class="choice"><input type="radio" name="promises" value="1"> Someone takes notes and follows up by hand.</label>
+              <label class="choice"><input type="radio" name="promises" value="2"> A recorder takes notes. Someone picks out the to-dos.</label>
+              <label class="choice"><input type="radio" name="promises" value="3"> To-dos go into our tracker on their own. No one checks they get done.</label>
+              <label class="choice"><input type="radio" name="promises" value="4"> To-dos go in on their own, and a daily check flags anything late.</label>
+            </div>
+            <p class="err" id="err-promises" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+
+          <fieldset id="fs-leads" aria-describedby="err-leads" data-required="true" data-label="Question 7: following up on new leads">
+            <legend><span class="q-num">7.</span>How do new leads get followed up?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="leads" value="0"> They sit in someone's inbox. Some never get a reply.</label>
+              <label class="choice"><input type="radio" name="leads" value="1"> One person tracks them in a sheet or in their head.</label>
+              <label class="choice"><input type="radio" name="leads" value="2"> We have a CRM, but it is often out of date.</label>
+              <label class="choice"><input type="radio" name="leads" value="3"> The CRM mostly updates itself. No one checks for leads that stall.</label>
+              <label class="choice"><input type="radio" name="leads" value="4"> The CRM updates itself, and we get a daily list of leads with no next step.</label>
+            </div>
+            <p class="err" id="err-leads" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+        </div>
+
+        <div class="part">
+          <h3>Automations</h3>
+
+          <fieldset id="fs-autoHave" aria-describedby="err-autoHave" data-required="true" data-label="Question 8: how many automations you have">
+            <legend><span class="q-num">8.</span>Do you have automations, like Zapier, Make, n8n or scripts?</legend>
+            <div class="choices grid">
+              <label class="choice"><input type="radio" name="autoHave" value="none"> None yet</label>
+              <label class="choice"><input type="radio" name="autoHave" value="few"> A few, up to 10</label>
+              <label class="choice"><input type="radio" name="autoHave" value="many"> More than 10</label>
+            </div>
+            <p class="err" id="err-autoHave" hidden>Pick one, even if the answer is none.</p>
+          </fieldset>
+
+          <fieldset id="fs-autoCheck" aria-describedby="autoCheck-hint err-autoCheck" data-required="true" data-label="Question 9: who checks your automations">
+            <legend><span class="q-num">9.</span>How do you know your automations still run?</legend>
+            <p class="hint" id="autoCheck-hint">If you have none, you can skip this one.</p>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="autoCheck" value="none"> No one checks, or I am not sure.</label>
+              <label class="choice"><input type="radio" name="autoCheck" value="breaks"> We find out when something breaks.</label>
+              <label class="choice"><input type="radio" name="autoCheck" value="monthly"> Someone looks now and then, about once a month.</label>
+              <label class="choice"><input type="radio" name="autoCheck" value="daily"> A check runs every day and tells us if one stops.</label>
+            </div>
+            <p class="err" id="err-autoCheck" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+        </div>
+
+        <div class="part">
+          <h3>Know-how and money</h3>
+
+          <fieldset id="fs-knowhow" aria-describedby="err-knowhow" data-required="true" data-label="Question 10: where company know-how lives">
+            <legend><span class="q-num">10.</span>Where does company know-how live? Think of how-tos, client details and past decisions.</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="knowhow" value="0"> In people's heads.</label>
+              <label class="choice"><input type="radio" name="knowhow" value="1"> Spread across chats and email. People ask the same person.</label>
+              <label class="choice"><input type="radio" name="knowhow" value="2"> In docs or Drive, but hard to find or out of date.</label>
+              <label class="choice"><input type="radio" name="knowhow" value="3"> In one shared place, mostly current. No one checks it.</label>
+              <label class="choice"><input type="radio" name="knowhow" value="4"> In one place that stays current on its own, and gaps get flagged.</label>
+            </div>
+            <p class="err" id="err-knowhow" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+
+          <fieldset id="fs-money" aria-describedby="err-money" data-required="true" data-label="Question 11: invoices and receipts">
+            <legend><span class="q-num">11.</span>How do invoices and receipts get handled?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="money" value="0"> Invoices go out late or get missed.</label>
+              <label class="choice"><input type="radio" name="money" value="1"> One person does them by hand.</label>
+              <label class="choice"><input type="radio" name="money" value="2"> Our accounting tool helps, but receipts and follow-ups slip.</label>
+              <label class="choice"><input type="radio" name="money" value="3"> They mostly flow on their own. No one checks for misses.</label>
+              <label class="choice"><input type="radio" name="money" value="4"> It runs on its own, and a daily check shows what is unpaid or missing.</label>
+            </div>
+            <p class="err" id="err-money" hidden>Pick the answer closest to how it works today.</p>
+          </fieldset>
+        </div>
+
+        <div class="part">
+          <h3>In your words</h3>
+
+          <div class="textq field">
+            <label for="cracks" class="q-label"><span class="q-num">12.</span>What falls through the cracks most often? <span class="optional">(optional)</span></label>
+            <p class="hint" id="cracks-hint">For example: a client asked for a change on a call and no one did it.</p>
+            <textarea id="cracks" name="cracks" aria-describedby="cracks-hint" maxlength="800"></textarea>
+          </div>
+
+          <div class="textq field">
+            <label for="timesink" class="q-label"><span class="q-num">13.</span>What eats the most of your team's time each week? <span class="optional">(optional)</span></label>
+            <p class="hint" id="timesink-hint">For example: chasing status updates, or copying data between tools.</p>
+            <textarea id="timesink" name="timesink" aria-describedby="timesink-hint" maxlength="800"></textarea>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3>Your details</h3>
+          <p class="hint prose">These go on your printed map. They are not sent anywhere.</p>
+
+          <div class="field">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="err-name">
+            <p class="err" id="err-name" hidden>Add your name so it shows on your map.</p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="err-email">
+            <p class="err" id="err-email" hidden>Add an email, like name@company.com.</p>
+          </div>
+          <div class="field">
+            <label for="company">Company <span class="optional">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="submit-row">
+          <button type="submit" class="btn btn-primary">Build my map</button>
+          <p class="privacy">Your answers are saved in this browser only, so you can come back later.</p>
+        </div>
+        <p class="save-status" id="save-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="map-section" id="map" aria-labelledby="map-title">
+    <div class="wrap">
+      <div id="map-empty">
+        <h2 id="map-title" tabindex="-1">Your map</h2>
+        <div class="map-empty">
+          <p><strong>Your map shows up here.</strong> Answer the questions above and press Build my map.</p>
+          <p><a href="#questions">Go to the questions</a></p>
+        </div>
+      </div>
+      <div id="map-out" hidden></div>
+
+      <details class="scoring" id="scoring">
+        <summary>How scoring works</summary>
+        <div class="body">
+          <p>Each area gets a grade from 0 to 4:</p>
+          <ul class="scale" id="scale-list"></ul>
+          <ul class="rules">
+            <li>Your answer to each question sets the grade for its area. Questions 5, 6, 7, 10 and 11 map straight to a grade.</li>
+            <li>Automations use questions 8 and 9. None yet is a 0. After that, the grade depends on how you find out one has stopped.</li>
+            <li>Client requests lose one point if they come in through 4 or more places and your answer was a 2 or 3. More doors means more places for a request to get missed.</li>
+            <li>Top gaps are the lowest grades. When grades tie, the areas clients feel first come first: client requests, then call promises, then money.</li>
+            <li>The map is a starting point based on your own answers. It is not an audit of your systems.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Automation and Knowledge Health Check, by Nate Lind.</p>
+    <button type="button" class="link-btn" id="clear-btn">Clear my answers</button>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var BOOKING_URL = "https://cal.com/natelind/30min";
+  var STORE_KEY = "hc-answers-v1";
+
+  var GRADE_LABELS = [
+    "Not done, or it gets lost",
+    "Done by hand, depends on one person",
+    "A tool helps, but there are gaps",
+    "Mostly automatic, gaps no one checks",
+    "Automatic, checked every day with proof"
+  ];
+
+  var AREAS = [
+    {
+      key: "requests", name: "Client requests",
+      reasons: [
+        "Requests rely on memory, so some get lost.",
+        "One person passes every request on by hand. When they are out, requests wait.",
+        "Requests go into a tracker, but some slip past it.",
+        "Most requests turn into tasks on their own, but no one checks for the ones that don't.",
+        "Every request turns into a task, and a daily check shows any misses."
+      ],
+      autopilot: "Reads your email and chats, turns each ask into a task with an owner, and lists any request still waiting at the end of the day."
+    },
+    {
+      key: "promises", name: "Meeting promises",
+      reasons: [
+        "Promises from calls live in memory, so some are forgotten.",
+        "One person writes notes and follows up by hand.",
+        "A recorder takes notes, but someone still has to pull out the to-dos.",
+        "To-dos land in your tracker on their own, but no one checks they get done.",
+        "To-dos land on their own, and a daily check flags anything late."
+      ],
+      autopilot: "Pulls each promise out of your call notes, puts it in your tracker with a due date, and flags anything late each morning."
+    },
+    {
+      key: "leads", name: "Leads and CRM",
+      reasons: [
+        "Leads sit in inboxes, and some never get a reply.",
+        "One person tracks leads in a sheet or in their head.",
+        "You have a CRM, but it is often out of date.",
+        "The CRM mostly updates itself, but no one checks for leads that stall.",
+        "The CRM updates itself, and a daily list shows leads with no next step."
+      ],
+      autopilot: "Logs each new lead in your CRM from email and forms. Each morning you get a list of leads with no next step."
+    },
+    {
+      key: "automations", name: "Automations",
+      reasons: [
+        "Nothing runs on its own yet, so a person does every hand-off.",
+        "Automations exist, but no one would know if one stopped.",
+        "You find out an automation broke when a client or teammate notices.",
+        "Someone checks now and then, so a broken step can sit for weeks.",
+        "A daily check tells you when any automation stops."
+      ],
+      autopilot: "Checks every automation each day and tells you the same day if one stops or fails.",
+      autopilotNone: "Starts with one hand-off your team does every day, runs it on its own, and checks daily that it worked."
+    },
+    {
+      key: "knowhow", name: "Company know-how",
+      reasons: [
+        "Know-how lives in people's heads. When someone leaves, it leaves too.",
+        "Know-how is spread across chats and email, so people keep asking the same person.",
+        "Docs exist, but they are hard to find or out of date.",
+        "One shared place holds most of it, but no one checks it stays current.",
+        "One place stays current on its own, and gaps get flagged."
+      ],
+      autopilot: "Keeps one place up to date from your docs, chats and calls, so the team can look things up before asking you."
+    },
+    {
+      key: "money", name: "Money ops",
+      reasons: [
+        "Invoices go out late or get missed.",
+        "One person does invoices and receipts by hand.",
+        "Your accounting tool helps, but receipts and follow-ups slip.",
+        "Invoices and receipts mostly flow on their own, but no one checks for misses.",
+        "It runs on its own, and a daily check shows what is unpaid or missing."
+      ],
+      autopilot: "Matches receipts to charges, reminds clients about unpaid invoices, and sends you a short daily list of what is missing."
+    }
+  ];
+  // Tie-break order for top gaps: what clients feel first.
+  var GAP_ORDER = ["requests", "promises", "money", "leads", "automations", "knowhow"];
+
+  var form = document.getElementById("hc-form");
+  var saveStatus = document.getElementById("save-status");
+  var storageOk = true;
+
+  /* ---------- helpers ---------- */
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "text") node.textContent = attrs[k];
+      else if (k === "class") node.className = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) { if (c) node.appendChild(typeof c === "string" ? document.createTextNode(c) : c); });
+    return node;
+  }
+  function bar(score) {
+    var b = el("span", { "class": "bar", "aria-hidden": "true" });
+    for (var i = 1; i <= 4; i++) b.appendChild(el("i", { "class": i <= score ? "on" : "" }));
+    return b;
+  }
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  /* ---------- read / write answers ---------- */
+  function readAnswers() {
+    var fd = new FormData(form);
+    var a = {};
+    ["team", "biz", "flow", "promises", "leads", "autoHave", "autoCheck", "knowhow", "money", "cracks", "timesink", "name", "email", "company"].forEach(function (k) {
+      var v = fd.get(k);
+      a[k] = v == null ? "" : String(v);
+    });
+    a.tools = fd.getAll("tools").map(String);
+    a.channels = fd.getAll("channels").map(String);
+    return a;
+  }
+  function writeAnswers(a) {
+    Array.prototype.forEach.call(form.elements, function (f) {
+      if (!f.name || !(f.name in a)) return;
+      var v = a[f.name];
+      if (f.type === "radio") f.checked = (f.value === v);
+      else if (f.type === "checkbox") f.checked = Array.isArray(v) && v.indexOf(f.value) !== -1;
+      else if (typeof v === "string") f.value = v;
+    });
+  }
+  function save(extra) {
+    if (!storageOk) return;
+    try {
+      var data = readAnswers();
+      var prev = load() || {};
+      data.built = extra && "built" in extra ? extra.built : !!prev.built;
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+      saveStatus.textContent = "Saved in this browser.";
+    } catch (e) {
+      storageOk = false;
+      saveStatus.textContent = "This browser is not saving answers, so finish in one go or print your map.";
+    }
+  }
+  function load() {
+    try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; }
+    catch (e) { return null; }
+  }
+
+  /* ---------- validation ---------- */
+  function autoCheckRequired(a) { return a.autoHave !== "" && a.autoHave !== "none"; }
+
+  function setFieldError(input, errId, show) {
+    var err = document.getElementById(errId);
+    err.hidden = !show;
+    if (show) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+  }
+  function setGroupError(key, show) {
+    var fs = document.getElementById("fs-" + key);
+    var err = document.getElementById("err-" + key);
+    var box = fs.querySelector(".choices");
+    err.hidden = !show;
+    if (show) box.setAttribute("aria-invalid", "true"); else box.removeAttribute("aria-invalid");
+  }
+  function validName() { return document.getElementById("name").value.trim() !== ""; }
+  function validEmail() {
+    var e = document.getElementById("email");
+    return e.value.trim() !== "" && e.checkValidity() && /.+@.+\..+/.test(e.value.trim());
+  }
+
+  function validate() {
+    var a = readAnswers();
+    var problems = [];
+    ["flow", "promises", "leads", "autoHave", "autoCheck", "knowhow", "money"].forEach(function (k) {
+      var need = k === "autoCheck" ? autoCheckRequired(a) : true;
+      var missing = need && a[k] === "";
+      setGroupError(k, missing);
+      if (missing) {
+        var fs = document.getElementById("fs-" + k);
+        problems.push({ target: fs.querySelector("input"), label: fs.getAttribute("data-label") });
+      }
+    });
+    var nameOk = validName(), emailOk = validEmail();
+    setFieldError(document.getElementById("name"), "err-name", !nameOk);
+    setFieldError(document.getElementById("email"), "err-email", !emailOk);
+    if (!nameOk) problems.push({ target: document.getElementById("name"), label: "Your name" });
+    if (!emailOk) problems.push({ target: document.getElementById("email"), label: "Your email" });
+    return problems;
+  }
+
+  function showSummary(problems) {
+    var box = document.getElementById("error-summary");
+    var list = document.getElementById("error-list");
+    list.textContent = "";
+    if (!problems.length) { box.hidden = true; return; }
+    problems.forEach(function (p) {
+      var a = el("a", { href: "#" + p.target.id, text: p.label });
+      a.addEventListener("click", function (ev) { ev.preventDefault(); p.target.focus(); p.target.scrollIntoView({ block: "center", behavior: prefersReducedMotion() ? "auto" : "smooth" }); });
+      list.appendChild(el("li", null, [a]));
+    });
+    box.hidden = false;
+    box.focus();
+  }
+
+  // Give every first radio an id so the summary links work.
+  Array.prototype.forEach.call(form.querySelectorAll("fieldset[data-required]"), function (fs) {
+    var inp = fs.querySelector("input");
+    if (inp && !inp.id) inp.id = "first-" + inp.name;
+  });
+
+  // Inline validation on blur for text fields, on change for groups once an error shows.
+  document.getElementById("name").addEventListener("blur", function () {
+    if (this.value !== "" || this.getAttribute("aria-invalid")) setFieldError(this, "err-name", !validName());
+  });
+  document.getElementById("email").addEventListener("blur", function () {
+    if (this.value !== "" || this.getAttribute("aria-invalid")) setFieldError(this, "err-email", !validEmail());
+  });
+  form.addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.type === "radio") {
+      var err = document.getElementById("err-" + t.name);
+      if (err && !err.hidden) setGroupError(t.name, false);
+      if (t.name === "autoHave") syncAutoCheck();
+    }
+    save();
+  });
+  form.addEventListener("input", function (ev) {
+    if (ev.target.tagName === "TEXTAREA" || ev.target.type === "text" || ev.target.type === "email") save();
+  });
+
+  function syncAutoCheck() {
+    var none = readAnswers().autoHave === "none";
+    var hint = document.getElementById("autoCheck-hint");
+    hint.textContent = none ? "You picked none, so skip this one." : "If you have none, you can skip this one.";
+    if (none) setGroupError("autoCheck", false);
+  }
+
+  function clearErrors() {
+    ["flow", "promises", "leads", "autoHave", "autoCheck", "knowhow", "money"].forEach(function (k) { setGroupError(k, false); });
+    setFieldError(document.getElementById("name"), "err-name", false);
+    setFieldError(document.getElementById("email"), "err-email", false);
+    document.getElementById("error-summary").hidden = true;
+  }
+
+  /* ---------- scoring ---------- */
+  function score(a) {
+    var out = {};
+    var n = a.channels.length;
+
+    var flow = parseInt(a.flow, 10);
+    var reqScore = flow, reqReason = AREAS[0].reasons[flow];
+    if (n >= 4 && (flow === 2 || flow === 3)) {
+      reqScore = flow - 1;
+      reqReason = "Requests come in through " + n + " different places, and nothing checks all of them each day.";
+    }
+    out.requests = { score: reqScore, reason: reqReason };
+
+    var pr = parseInt(a.promises, 10);
+    var prReason = AREAS[1].reasons[pr];
+    if (pr <= 1 && a.tools.indexOf("recorder") !== -1) prReason = "You have a meeting recorder, but its notes do not turn into tasks.";
+    out.promises = { score: pr, reason: prReason };
+
+    var ld = parseInt(a.leads, 10);
+    out.leads = { score: ld, reason: AREAS[2].reasons[ld] };
+
+    var au;
+    if (a.autoHave === "none") au = 0;
+    else au = { none: 1, breaks: 2, monthly: 3, daily: 4 }[a.autoCheck];
+    var auReason = AREAS[3].reasons[au];
+    if (a.autoHave === "many" && au <= 2) auReason += " With more than 10 running, that is a lot that can break quietly.";
+    out.automations = { score: au, reason: auReason, none: a.autoHave === "none" };
+
+    var kh = parseInt(a.knowhow, 10);
+    out.knowhow = { score: kh, reason: AREAS[4].reasons[kh] };
+
+    var mo = parseInt(a.money, 10);
+    out.money = { score: mo, reason: AREAS[5].reasons[mo] };
+    return out;
+  }
+
+  function topGaps(scores) {
+    return GAP_ORDER
+      .filter(function (k) { return scores[k].score < 4; })
+      .sort(function (x, y) {
+        var d = scores[x].score - scores[y].score;
+        return d !== 0 ? d : GAP_ORDER.indexOf(x) - GAP_ORDER.indexOf(y);
+      })
+      .slice(0, 3);
+  }
+
+  /* ---------- render ---------- */
+  function areaByKey(k) { for (var i = 0; i < AREAS.length; i++) if (AREAS[i].key === k) return AREAS[i]; }
+
+  function renderMap(a) {
+    var scores = score(a);
+    var out = document.getElementById("map-out");
+    out.textContent = "";
+
+    var total = 0;
+    AREAS.forEach(function (ar) { total += scores[ar.key].score; });
+
+    var metaBits = [];
+    var who = a.name.trim() + (a.company.trim() ? ", " + a.company.trim() : "");
+    if (who) metaBits.push("Prepared for " + who);
+    if (a.biz) metaBits.push(a.biz);
+    if (a.team) metaBits.push("Team of " + a.team.replace("-", " to ").replace("60+", "more than 60"));
+    metaBits.push(new Date().toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }));
+
+    var head = el("div", { "class": "map-head" }, [
+      el("div", null, [
+        el("h2", { id: "map-title", tabindex: "-1", text: "Your automation and knowledge map" }),
+        el("p", { "class": "map-meta", text: metaBits.join(". ") + "." })
+      ]),
+      el("p", { "class": "total" }, ["Overall ", el("b", { text: String(total) }), " of 24"])
+    ]);
+    out.appendChild(head);
+
+    var list = el("ul", { "class": "areas" });
+    AREAS.forEach(function (ar) {
+      var s = scores[ar.key];
+      list.appendChild(el("li", { "class": "area" }, [
+        el("h3", { text: ar.name }),
+        el("div", { "class": "grade" }, [
+          el("span", { "class": "num" }, [String(s.score), el("small", { text: " of 4" })]),
+          bar(s.score),
+          el("span", { "class": "grade-label", text: GRADE_LABELS[s.score] })
+        ]),
+        el("p", { text: s.reason })
+      ]));
+    });
+    out.appendChild(list);
+
+    var gaps = topGaps(scores);
+    var gapBox = el("div", { "class": "gaps" });
+    if (gaps.length) {
+      gapBox.appendChild(el("h3", { text: gaps.length === 1 ? "Your top gap" : "Your top " + gaps.length + " gaps" }));
+      var ol = el("ol");
+      gaps.forEach(function (k) {
+        var ar = areaByKey(k), s = scores[k];
+        var fix = (k === "automations" && s.none) ? ar.autopilotNone : ar.autopilot;
+        ol.appendChild(el("li", null, [
+          el("p", { "class": "gap-title", text: ar.name + ", graded " + s.score + " of 4" }),
+          el("p", { "class": "gap-fix" }, [el("span", { text: "What an autopilot would do: " }), fix])
+        ]));
+      });
+      gapBox.appendChild(ol);
+    } else {
+      gapBox.appendChild(el("h3", { text: "No big gaps found" }));
+      gapBox.appendChild(el("p", { "class": "no-gaps", text: "Every area scored a 4. The walkthrough can still help you check that the daily checks catch what they should." }));
+    }
+    out.appendChild(gapBox);
+
+    if (a.cracks.trim() || a.timesink.trim()) {
+      var dl = el("dl");
+      if (a.cracks.trim()) { dl.appendChild(el("dt", { text: "What falls through the cracks" })); dl.appendChild(el("dd", { text: a.cracks.trim() })); }
+      if (a.timesink.trim()) { dl.appendChild(el("dt", { text: "Biggest weekly time sink" })); dl.appendChild(el("dd", { text: a.timesink.trim() })); }
+      out.appendChild(el("div", { "class": "words" }, [el("h3", { text: "In your words" }), dl]));
+    }
+
+    var printBtn = el("button", { type: "button", "class": "btn btn-secondary", text: "Print or save as PDF" });
+    printBtn.addEventListener("click", function () { window.print(); });
+    var editLink = el("a", { href: "#questions", "class": "btn btn-secondary", text: "Change my answers" });
+
+    out.appendChild(el("div", { "class": "next" }, [
+      el("h3", { text: "Want to talk it through?" }),
+      el("p", { "class": "prose", text: "Book a 30 minute walkthrough. We go over your map together and pick the one gap worth fixing first. No pitch deck, and you keep the map either way." }),
+      el("div", { "class": "actions" }, [
+        el("a", { href: BOOKING_URL, "class": "btn btn-primary", text: "Book a 30 minute walkthrough" }),
+        printBtn,
+        editLink
+      ]),
+      el("p", { "class": "print-link", text: "Book a 30 minute walkthrough: " + BOOKING_URL })
+    ]));
+    out.appendChild(el("p", { "class": "print-key", text: "Grades: " + GRADE_LABELS.map(function (l, i) { return i + " = " + l.toLowerCase(); }).join("; ") + ". Based on your own answers, not an audit of your systems." }));
+
+    document.getElementById("map-empty").hidden = true;
+    // The empty state owns the map-title id until the map is built; drop it so ids stay unique.
+    var oldTitle = document.querySelector("#map-empty h2");
+    if (oldTitle) oldTitle.removeAttribute("id");
+    out.hidden = false;
+  }
+
+  function showEmptyMap() {
+    var out = document.getElementById("map-out");
+    out.textContent = "";
+    out.hidden = true;
+    var empty = document.getElementById("map-empty");
+    empty.hidden = false;
+    empty.querySelector("h2").id = "map-title";
+  }
+
+  /* ---------- scale note ---------- */
+  (function buildScale() {
+    var ul = document.getElementById("scale-list");
+    GRADE_LABELS.forEach(function (label, i) {
+      ul.appendChild(el("li", null, [el("b", { text: String(i) }), bar(i), el("span", { text: label })]));
+    });
+  })();
+
+  /* ---------- events ---------- */
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var problems = validate();
+    showSummary(problems);
+    if (problems.length) return;
+    renderMap(readAnswers());
+    save({ built: true });
+    var title = document.getElementById("map-title");
+    document.getElementById("map").scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    title.focus({ preventScroll: true });
+  });
+
+  document.getElementById("clear-btn").addEventListener("click", function () {
+    if (!window.confirm("Clear all your answers and your map from this browser?")) return;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    form.reset();
+    clearErrors();
+    showEmptyMap();
+    syncAutoCheck();
+    saveStatus.textContent = "Your answers were cleared.";
+  });
+
+  // Theme toggle
+  var toggle = document.getElementById("theme-toggle");
+  function currentTheme() {
+    var set = document.documentElement.getAttribute("data-theme");
+    if (set) return set;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function syncToggle() {
+    var dark = currentTheme() === "dark";
+    toggle.textContent = dark ? "Light mode" : "Dark mode";
+    toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  toggle.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("hc-theme", next); } catch (e) {}
+    syncToggle();
+  });
+  syncToggle();
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", syncToggle);
+  }
+
+  // Restore saved answers
+  var saved = load();
+  if (saved) {
+    writeAnswers(saved);
+    syncAutoCheck();
+    if (saved.built && validate().length === 0) renderMap(readAnswers());
+    else clearErrors();
+    saveStatus.textContent = "Your saved answers were loaded from this browser.";
+  }
+  try { localStorage.setItem("hc-probe", "1"); localStorage.removeItem("hc-probe"); }
+  catch (e) { storageOk = false; saveStatus.textContent = "This browser is not saving answers, so finish in one go or print your map."; }
+})();
+</script>
+</body>
+</html>
